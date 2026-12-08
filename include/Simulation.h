@@ -38,8 +38,6 @@ class Simulation
 		Rain rain;
 		Lightning lightning;
 
-		std::vector<Raindrop> drops;
-
 		void handleEvents();
 
 		float getWindSpeed();

@@ -2,7 +2,6 @@
 #include "Utils.h"
 
 #include <algorithm>
-#include <vector>
 #include <thread>
 
 Simulation::Simulation(SimSpec s) : spec(s), rain(s.rain)
@@ -125,8 +124,6 @@ void Simulation::initNC()
 
 void Simulation::initSim()
 {
-	drops.clear();
-	drops.reserve(rain.getDropCount());
 	rain.resize(width, height);
 	lightning.resize(width, height);
 }

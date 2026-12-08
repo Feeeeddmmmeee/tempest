@@ -3,7 +3,7 @@
 Lightning::Lightning()
 {}
 
-void Lightning::resize(unsigned int w, unsigned int h)
+void Lightning::resize(unsigned w, unsigned h)
 {
 }
 
