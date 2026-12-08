@@ -8,6 +8,16 @@ struct RainSpec
 	int speed = 70;
 	int speedRange = 30;
 	int density = 100;
+
+	float minSpeed() const
+	{
+		return std::max(1, speed - speedRange);
+	}
+
+	float maxSpeed() const
+	{
+		return std::max(1, speed + speedRange);
+	}
 };
 
 struct Raindrop 
@@ -20,7 +30,7 @@ struct Raindrop
 class Rain
 {
 	public:
-		Rain(RainSpec spec);
+		Rain(RainSpec s);
 
 		void resize(unsigned w, unsigned h);
 		void update(Timestep dt, float wind);
@@ -31,7 +41,7 @@ class Rain
 
 	private:
 		RainSpec spec;
-		unsigned width, height;
+		unsigned width = 0, height = 0;
 		unsigned refScreenSurface = 80 * 25;
 
 		Random rng;

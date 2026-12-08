@@ -1,6 +1,6 @@
 #include "Rain.h"
 
-Rain::Rain(RainSpec spec) : spec(spec)
+Rain::Rain(RainSpec s) : spec(s)
 {}
 
 void Rain::resize(unsigned w, unsigned h)
@@ -38,8 +38,8 @@ const std::vector<Raindrop> &Rain::getDrops() const
 
 float Rain::normalizeSpeed(const Raindrop &drop) const
 {
-	float minSpeed = std::max(1, spec.speed - spec.speedRange);
-	float maxSpeed = std::max(1, spec.speed + spec.speedRange);
+	float minSpeed = spec.minSpeed();
+	float maxSpeed = spec.maxSpeed();
 
 	if(maxSpeed <= minSpeed) return 0.5f;
 
@@ -56,8 +56,8 @@ size_t Rain::getDropCount() const
 
 Raindrop Rain::spawnDrop(bool init)
 {
-	float minSpeed = std::max(1, spec.speed - spec.speedRange);
-	float maxSpeed = std::max(1, spec.speed + spec.speedRange);
+	float minSpeed = spec.minSpeed();
+	float maxSpeed = spec.maxSpeed();
 
 	return Raindrop(
 			rng.integer(0, width-1),
