@@ -1,6 +1,7 @@
 #include "Simulation.h"
 #include "Utils.h"
 
+#include <algorithm>
 #include <vector>
 #include <thread>
 
@@ -77,12 +78,7 @@ void Simulation::updateRain(Timestep dt)
 
 		if(drop.y >= height)
 		{
-			drop.x = rng.integer(0, width-1);
-			drop.y = 0.0f;
-			drop.speed = rng.real(
-					std::max(1,spec.speed - spec.speedRange),
-					std::max(1,spec.speed + spec.speedRange)
-					);
+			drop = spawnDrop(0);
 		}
 	}
 }
@@ -151,11 +147,7 @@ void Simulation::initSim()
 	drops.reserve(getDropCount());
 	for (int i = 0; i < getDropCount(); ++i)
 	{
-		drops.emplace_back(
-				rng.integer(0, width-1),
-				rng.real(0, height),
-				rng.real(std::max(1, spec.speed-spec.speedRange), std::max(1, spec.speed+spec.speedRange))
-				);
+		drops.push_back(spawnDrop(1));
 	}
 }
 
@@ -175,6 +167,18 @@ float Simulation::normalizeSpeed(const Raindrop &drop)
 int Simulation::getDropCount()
 {
 	return spec.rainDensity * width * height / refScreenSurface;
+}
+
+Raindrop Simulation::spawnDrop(bool init)
+{
+	float minSpeed = std::max(1, spec.speed - spec.speedRange);
+	float maxSpeed = std::max(1, spec.speed + spec.speedRange);
+
+	return Raindrop(
+			rng.integer(0, width-1),
+			init ? rng.real(0, height) : 0,
+			rng.real(minSpeed, maxSpeed)
+			);
 }
 
 char Simulation::getDropChar(const Raindrop &drop)
