@@ -48,9 +48,12 @@ class Simulation
 		void handleEvents();
 		void update(Timestep dt);
 
+		float getWindSpeed();
+		float normalizeSpeed(const Raindrop &drop);
+
 		void render(Timestep dt);
 		void renderRain(Timestep dt);
-		void renderText(Timestep dt);
+		void renderDebugText(Timestep dt);
 
 		void initNC();
 		void initSim();

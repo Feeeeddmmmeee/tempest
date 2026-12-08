@@ -69,10 +69,14 @@ void Simulation::update(Timestep dt)
 	for(auto &drop : drops)
 	{
 		drop.y += drop.speed * dt;
+		drop.x += getWindSpeed();
+
+		if(drop.x < 0) drop.x = width-1;
+		if(drop.x >= width) drop.x = 0;
 
 		if(drop.y >= height)
 		{
-			drop.x = rng.real(0, width-1);
+			drop.x = rng.integer(0, width-1);
 			drop.y = 0.0f;
 			drop.speed = rng.real(
 					std::max(1,spec.speed - spec.speedRange),
@@ -82,6 +86,11 @@ void Simulation::update(Timestep dt)
 	}
 }
 
+float Simulation::getWindSpeed()
+{
+	return 0;
+}
+
 void Simulation::render(Timestep dt)
 {
 	ncplane_erase(plane);
@@ -89,7 +98,7 @@ void Simulation::render(Timestep dt)
 	renderRain(dt);
 
 	if(spec.showDebug)
-		renderText(dt);
+		renderDebugText(dt);
 
 	notcurses_render(nc);
 }
@@ -110,15 +119,15 @@ void Simulation::renderRain(Timestep dt)
 	}
 }
 
-void Simulation::renderText(Timestep dt)
+void Simulation::renderDebugText(Timestep dt)
 {
 	ncplane_set_fg_rgb8(plane, 200,200,200);
 	ncplane_printf_yx(plane, 0, 0, "FPS: %.1f", dt.fps());
 	ncplane_printf_yx(plane, 1, 0, "Speed: %d", spec.speed);
 	ncplane_printf_yx(plane, 2, 0, "Speed range: %d", spec.speedRange);
 	ncplane_printf_yx(plane, 3, 0, "Density: %d", spec.rainDensity);
-	ncplane_printf_yx(plane, 3, 0, "Charset: %s", spec.dropChars.c_str());
-	ncplane_printf_yx(plane, 4, 0, "Drop count: %lu", drops.size());
+	ncplane_printf_yx(plane, 4, 0, "Charset: %s", spec.dropChars.c_str());
+	ncplane_printf_yx(plane, 5, 0, "Drop count: %lu", drops.size());
 }
 
 void Simulation::initNC()
@@ -142,11 +151,24 @@ void Simulation::initSim()
 	for (int i = 0; i < getDropCount(); ++i)
 	{
 		drops.emplace_back(
-				rng.real(0, width-1),
+				rng.integer(0, width-1),
 				rng.real(0, height),
 				rng.real(std::max(1, spec.speed-spec.speedRange), std::max(1, spec.speed+spec.speedRange))
 				);
 	}
+}
+
+float Simulation::normalizeSpeed(const Raindrop &drop)
+{
+	float minSpeed = std::max(1, spec.speed - spec.speedRange);
+	float maxSpeed = std::max(1, spec.speed + spec.speedRange);
+
+	if(maxSpeed <= minSpeed) return 0.5f;
+
+	return std::clamp(
+			(drop.speed - minSpeed) / (maxSpeed - minSpeed),
+			0.0f,
+			1.0f);
 }
 
 int Simulation::getDropCount()
@@ -156,18 +178,15 @@ int Simulation::getDropCount()
 
 char Simulation::getDropChar(const Raindrop &drop)
 {
-	int maxS = spec.speed + spec.speedRange;
-	int tierSize = 2 * spec.speedRange / spec.dropChars.length() + 1;
+	if(spec.dropChars.empty())
+		return '|';
 
-	int curr = maxS - tierSize;
-	for(char tier : spec.dropChars)
-	{
-		if(drop.speed >= curr) return tier;
-		curr -= tierSize;
-	}
+	size_t n = spec.dropChars.size();
 
-	// This should never be reached
-	return '?';
+	size_t index = std::min(n-1,
+			(size_t)((1.0f - normalizeSpeed(drop)) * n));
+
+	return spec.dropChars[index];
 }
 
 std::tuple<int,int,int> Simulation::getDropColor(const Raindrop &drop)
@@ -175,8 +194,7 @@ std::tuple<int,int,int> Simulation::getDropColor(const Raindrop &drop)
 	int r = 230, g = 230, b = 255;
 	float minTint = .6f, maxTint = 1;
 
-	float lerp = std::max(0.0f, std::min(1.0f, (drop.speed - (float)(spec.speed - spec.speedRange))/2.0f/(float)std::max(1,spec.speedRange)));
-	float moved = minTint + lerp * (maxTint - minTint);
+	float tint = std::lerp(minTint, maxTint, normalizeSpeed(drop));
 
-	return {r*moved, g*moved, b*moved};
+	return {r*tint, g*tint, b*tint};
 }

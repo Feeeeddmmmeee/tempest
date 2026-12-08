@@ -38,7 +38,7 @@ void usage(const char *prog)
 		<<"  -s, --speed <value>         Sets the average raindrop speed\n"
 		<<"  -r, --range <value>         Controls how much drops can deviate from the average speed\n"
 		<<"  -c, --chars <string>        Specifies the characters to be used for raindrops\n"
-		<<"  -f, --frame-delay <ms>   Controls the target amount of ms between simulation steps/frames\n"
+		<<"  -f, --frame-delay <ms>      Controls the target amount of ms between simulation steps/frames\n"
 		;
 }
 
