@@ -105,7 +105,7 @@ void Simulation::renderDebugText(Timestep dt)
 	ncplane_printf_yx(plane, 2, 0, "Speed range: %d", spec.rain.speedRange);
 	ncplane_printf_yx(plane, 3, 0, "Density: %d", spec.rain.density);
 	ncplane_printf_yx(plane, 4, 0, "Charset: %s", spec.dropChars.c_str());
-	ncplane_printf_yx(plane, 5, 0, "Drop count: %lu", drops.size());
+	ncplane_printf_yx(plane, 5, 0, "Drop count: %lu", rain.getDrops().size());
 }
 
 void Simulation::initNC()
