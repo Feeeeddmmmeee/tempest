@@ -71,7 +71,7 @@ int main(int argc, char *argv[])
 	}
 
 	raw = parser.getOr("70", "--speed", "-s");
-	try { spec.speed = std::stoi(raw); }
+	try { spec.rain.speed = std::stoi(raw); }
 	catch (...) 
 	{
 		std::cerr<<"Failed to parse value given to --speed: "<<raw<<", it must be a number!"<<std::endl;
@@ -79,7 +79,7 @@ int main(int argc, char *argv[])
 	}
 
 	raw = parser.getOr("100", "--drops", "-d");
-	try { spec.rainDensity = std::stoi(raw); }
+	try { spec.rain.density = std::stoi(raw); }
 	catch (...) 
 	{
 		std::cerr<<"Failed to parse value given to --drops: "<<raw<<", it must be a number!"<<std::endl;
@@ -87,7 +87,7 @@ int main(int argc, char *argv[])
 	}
 
 	raw = parser.getOr("30", "--range", "-r");
-	try { spec.speedRange = std::stoi(raw); }
+	try { spec.rain.speedRange = std::stoi(raw); }
 	catch (...) 
 	{
 		std::cerr<<"Failed to parse value given to --range: "<<raw<<", it must be a number!"<<std::endl;
