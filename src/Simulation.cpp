@@ -27,6 +27,7 @@ void Simulation::run()
 
 		handleEvents();
 		rain.update(dt, getWindSpeed());
+		lightning.update(dt);
 		render(dt);
 
 		// Cap the max amount of FPS

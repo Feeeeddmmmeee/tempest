@@ -3,6 +3,10 @@
 #include "Random.h"
 #include "Time.h"
 
+struct LightningNode
+{
+};
+
 class Lightning
 {
 	public:

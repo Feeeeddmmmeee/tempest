@@ -41,6 +41,7 @@ class Simulation
 		void handleEvents();
 
 		float getWindSpeed();
+
 		void render(Timestep dt);
 		void renderRain();
 		void renderLightning();

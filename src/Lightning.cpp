@@ -13,4 +13,5 @@ void Lightning::update(Timestep dt)
 
 void Lightning::strike()
 {
+	int start = rng.binomial(0, height-1);
 }
