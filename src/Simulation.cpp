@@ -6,8 +6,7 @@
 #include <thread>
 
 Simulation::Simulation(SimSpec s) : spec(s), rain(s.rain)
-{
-}
+{}
 
 Simulation::~Simulation()
 {
@@ -42,8 +41,6 @@ void Simulation::handleEvents()
 {
 	unsigned int h = height, w = width;
 	ncplane_dim_yx(plane, &height, &width);
-
-	// If the dimensions changed we have to restart the simulation
 	if(width != w || height != h)
 	{
 		rain.resize(width, height);
