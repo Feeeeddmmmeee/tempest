@@ -47,6 +47,7 @@ class Simulation
 
 		void handleEvents();
 		void update(Timestep dt);
+		void updateRain(Timestep dt);
 
 		float getWindSpeed();
 		float normalizeSpeed(const Raindrop &drop);

@@ -4,7 +4,6 @@
 #include <vector>
 #include <thread>
 
-
 Simulation::Simulation(SimSpec s) : spec(s)
 {
 }
@@ -28,7 +27,7 @@ void Simulation::run()
 		Timestep dt = dtClock.tick();
 
 		handleEvents();
-		update(dt);
+		updateRain(dt);
 		render(dt);
 
 		// Cap the max amount of FPS
@@ -64,12 +63,14 @@ void Simulation::handleEvents()
 	}
 }
 
-void Simulation::update(Timestep dt)
+void Simulation::updateRain(Timestep dt)
 {
+	float wind = getWindSpeed();
+
 	for(auto &drop : drops)
 	{
 		drop.y += drop.speed * dt;
-		drop.x += getWindSpeed();
+		drop.x += wind * dt;
 
 		if(drop.x < 0) drop.x = width-1;
 		if(drop.x >= width) drop.x = 0;

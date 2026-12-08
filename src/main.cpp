@@ -99,7 +99,7 @@ int main(int argc, char *argv[])
 	try { delay = std::stoi(raw); }
 	catch (...) 
 	{
-		std::cerr<<"Failed to parse value given to --fps: "<<raw<<", it must be a number!"<<std::endl;
+		std::cerr<<"Failed to parse value given to --frame-delay: "<<raw<<", it must be a number!"<<std::endl;
 		return EXIT_FAILURE;
 	}
 	spec.targetFrameTime = delay;
