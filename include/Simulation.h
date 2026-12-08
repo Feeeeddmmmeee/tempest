@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Lightning.h"
 #include "Time.h"
 #include "Random.h"
 #include "Rain.h"
@@ -35,6 +36,7 @@ class Simulation
 		unsigned int width, height;
 
 		Rain rain;
+		Lightning lightning;
 
 		std::vector<Raindrop> drops;
 
@@ -42,7 +44,8 @@ class Simulation
 
 		float getWindSpeed();
 		void render(Timestep dt);
-		void renderRain(Timestep dt);
+		void renderRain();
+		void renderLightning();
 		void renderDebugText(Timestep dt);
 
 		void initNC();

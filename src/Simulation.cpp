@@ -44,6 +44,7 @@ void Simulation::handleEvents()
 	if(width != w || height != h)
 	{
 		rain.resize(width, height);
+		lightning.resize(width, height);
 	}
 
 	// User input listening
@@ -51,13 +52,11 @@ void Simulation::handleEvents()
 	if(notcurses_get_nblock(nc, &input))
 	{
 		if(input.id == 'q' || input.id == NCKEY_ESC)
-		{
 			running = 0;
-		}
 		else if(input.id == 'd' && input.evtype == NCTYPE_PRESS)
-		{
 			spec.showDebug = !spec.showDebug;
-		}
+		else if(input.id == 'l' && input.evtype == NCTYPE_PRESS)
+			lightning.strike();
 	}
 }
 
@@ -70,7 +69,8 @@ void Simulation::render(Timestep dt)
 {
 	ncplane_erase(plane);
 
-	renderRain(dt);
+	renderRain();
+	renderLightning();
 
 	if(spec.showDebug)
 		renderDebugText(dt);
@@ -78,7 +78,11 @@ void Simulation::render(Timestep dt)
 	notcurses_render(nc);
 }
 
-void Simulation::renderRain(Timestep dt)
+void Simulation::renderLightning()
+{
+}
+
+void Simulation::renderRain()
 {
 	for(const auto &drop : rain.getDrops())
 	{
@@ -124,6 +128,7 @@ void Simulation::initSim()
 	drops.clear();
 	drops.reserve(rain.getDropCount());
 	rain.resize(width, height);
+	lightning.resize(width, height);
 }
 
 char Simulation::getDropChar(const Raindrop &drop)
