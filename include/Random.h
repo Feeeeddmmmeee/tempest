@@ -14,21 +14,15 @@ class Random
 			return dist(rng);
 		}
 
-		int integerGauss(int min, int max)
+		int binomial(int min, int max)
 		{
-			std::binomial_distribution dist(min, max);
-			return dist(rng);
+			std::binomial_distribution dist(max-min, 0.5);
+			return dist(rng) + min;
 		}
 
 		double real(double min, double max)
 		{
 			std::uniform_real_distribution dist(min, max);
-			return dist(rng);
-		}
-
-		double realGauss(double min, double max)
-		{
-			std::normal_distribution dist(min, max);
 			return dist(rng);
 		}
 
