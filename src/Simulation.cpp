@@ -84,31 +84,32 @@ void Simulation::renderLightning()
 	const auto &nodes = lightning.getNodes();
 	if(nodes.empty()) return;
 
-	int rgbIndex = 0;
-	std::vector<std::tuple<int,int,int>> rgb = {{255,0,0}, {0,255,0},{0,0,255}};
 	for(size_t i = 1; i < nodes.size(); ++i)
 	{
-		const auto &parent = nodes[nodes[i].parent];
+		const auto &node = nodes[i];
+		const auto &parent = nodes[node.parent];
 
-		float dx = nodes[i].x - parent.x;
-		float dy = nodes[i].y - parent.y;
+		float dx = node.x - parent.x;
+		float dy = node.y - parent.y;
 
-		int steps = std::ceil(std::max(abs(dx), abs(dy)));
+		int steps = std::max(1.0f, std::ceil(std::max(std::abs(dx), std::abs(dy))));
 
-		// auto [r,g,b] = rgb[(rgbIndex++) % 3];
-		// ncplane_set_fg_rgb8(plane, r, g, b);
 		float lp = lightning.getNodeLightness(parent);
-		float lc = lightning.getNodeLightness(nodes[i]);
+		float lc = lightning.getNodeLightness(node);
 		for(int j = 0; j < steps; ++j)
 		{
-			auto [r,g,b] = getLightningColor(
-					std::lerp(lp, lc, j/steps));
+			float t = (float)j / (float)steps;
+
+			int x = parent.x + dx * t;
+			int y = parent.y + dy * t;
+
+			if(x < 0 || y < 0 || x >= width || y >= height) continue;
+
+			auto [r,g,b] = getLightningColor(std::lerp(lp, lc, t));
 			ncplane_set_fg_rgb8(plane, r, g, b);
 
-			ncplane_putchar_yx(plane, 
-					parent.y + dy * j / steps,
-					parent.x + dx * j / steps,
-					getLightningChar(lightning.getNodeLightness(nodes[i])));
+			ncplane_putchar_yx(plane, y, x,
+					getLightningChar(std::lerp(lp,lc,t)));
 		}
 
 		// Show lightning nodes

@@ -9,7 +9,7 @@ struct LightningNode
 {
 	float x, y;
 	int parent;
-	int distFromRoot;
+	float distFromRoot;
 };
 
 class Lightning
@@ -27,10 +27,11 @@ class Lightning
 	private:
 		unsigned width, height;
 		float timeLeft = 0;
+		float duration = 0;
 		Random rng;
 
 		std::vector<LightningNode> nodes;
 		size_t addNode(float x, float y, int parent);
-		int calcDist(size_t n1, size_t n2);
+		float calcDist(size_t n1, size_t n2);
 		void genLightning(size_t n);
 };

@@ -7,16 +7,19 @@ void Lightning::resize(unsigned w, unsigned h)
 {
 	width = w;
 	height = h;
+	timeLeft = 0;
+	nodes.clear();
 }
 
 void Lightning::update(Timestep dt)
 {
+	if(timeLeft <= 0 || nodes.empty()) return;
 	timeLeft -= dt.seconds();
 
 	if(timeLeft <= 0)
 	{
 		if(rng.integer(1, 100) <= 20)
-			timeLeft = rng.real(0.1, 0.35);
+			duration = timeLeft = rng.real(0.1, 0.35);
 		else
 		{
 			nodes.clear();
@@ -28,7 +31,7 @@ void Lightning::update(Timestep dt)
 void Lightning::strike()
 {
 	nodes.clear();
-	timeLeft = rng.real(0.1, 0.35);
+	duration = timeLeft = rng.real(0.1, 0.35);
 
 	int start = rng.binomial(0, width-1);
 	size_t root = addNode(start, 0, -1);
@@ -77,7 +80,7 @@ size_t Lightning::addNode(float x, float y, int parent)
 	return nodes.size() - 1;
 }
 
-int Lightning::calcDist(size_t n1, size_t n2)
+float Lightning::calcDist(size_t n1, size_t n2)
 {
 	return std::sqrt(pow(nodes[n1].x - nodes[n2].x, 2)
 			+ pow(nodes[n1].y - nodes[n2].y, 2));
@@ -85,6 +88,11 @@ int Lightning::calcDist(size_t n1, size_t n2)
 
 float Lightning::getNodeLightness(const LightningNode &node) const
 {
-	float maxDist = 200;
-	return (1.0f - std::min(1.0f, node.distFromRoot / maxDist)) * (timeLeft * 5);
+	if(duration <= 0.0f) return 0;
+	float maxDist = 300;
+
+	float time = timeLeft / duration;
+	float dist = std::clamp(1.0f - node.distFromRoot / maxDist, 0.0f, 1.0f);
+
+	return time * dist;
 }
