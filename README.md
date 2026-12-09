@@ -33,5 +33,7 @@ Note that the program versions are just the ones I happened to have on my machin
 <br>
 
 <p align="center">
-    <img src="https://github.com/catppuccin/catppuccin/blob/main/assets/footers/gray0_ctp_on_line.png?raw=true">
+  <img src="https://github.com/catppuccin/catppuccin/blob/main/assets/footers/gray0_ctp_on_line.png?raw=true">
+  <br>
+  <sub>Made with ❤️ by a human :3</sub>
 </p>
