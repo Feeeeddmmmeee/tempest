@@ -23,6 +23,8 @@ class Simulation
 
 		void run();
 		int getDropCount();
+		char getLightningChar(float lightness);
+		std::tuple<int,int,int> getLightningColor(float lightness);
 		char getDropChar(const Raindrop &drop);
 		std::tuple<int,int,int> getDropColor(const Raindrop &drop);
 

@@ -1,10 +1,15 @@
 #pragma once
 
+#include <vector>
+
 #include "Random.h"
 #include "Time.h"
 
 struct LightningNode
 {
+	float x, y;
+	int parent;
+	int distFromRoot;
 };
 
 class Lightning
@@ -16,7 +21,16 @@ class Lightning
 		void update(Timestep dt);
 		void strike();
 
+		const std::vector<LightningNode> &getNodes() const;
+		float getNodeLightness(const LightningNode &node) const;
+
 	private:
 		unsigned width, height;
+		float timeLeft = 0;
 		Random rng;
+
+		std::vector<LightningNode> nodes;
+		size_t addNode(float x, float y, int parent);
+		int calcDist(size_t n1, size_t n2);
+		void genLightning(size_t n);
 };

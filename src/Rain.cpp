@@ -10,7 +10,7 @@ void Rain::resize(unsigned w, unsigned h)
 
 	drops.clear();
 	drops.reserve(getDropCount());
-	for(int i = 0; i < getDropCount(); ++i)
+	for(size_t i = 0; i < getDropCount(); ++i)
 		drops.push_back(spawnDrop(1));
 }
 

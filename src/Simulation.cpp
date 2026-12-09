@@ -1,7 +1,8 @@
 #include "Simulation.h"
+#include "Lightning.h"
 #include "Utils.h"
 
-#include <algorithm>
+#include <notcurses/notcurses.h>
 #include <thread>
 
 Simulation::Simulation(SimSpec s) : spec(s), rain(s.rain)
@@ -80,6 +81,44 @@ void Simulation::render(Timestep dt)
 
 void Simulation::renderLightning()
 {
+	const auto &nodes = lightning.getNodes();
+	if(nodes.empty()) return;
+
+	int rgbIndex = 0;
+	std::vector<std::tuple<int,int,int>> rgb = {{255,0,0}, {0,255,0},{0,0,255}};
+	for(size_t i = 1; i < nodes.size(); ++i)
+	{
+		const auto &parent = nodes[nodes[i].parent];
+
+		float dx = nodes[i].x - parent.x;
+		float dy = nodes[i].y - parent.y;
+
+		int steps = std::ceil(std::max(abs(dx), abs(dy)));
+
+		// auto [r,g,b] = rgb[(rgbIndex++) % 3];
+		// ncplane_set_fg_rgb8(plane, r, g, b);
+		float lp = lightning.getNodeLightness(parent);
+		float lc = lightning.getNodeLightness(nodes[i]);
+		for(int j = 0; j < steps; ++j)
+		{
+			auto [r,g,b] = getLightningColor(
+					std::lerp(lp, lc, j/steps));
+			ncplane_set_fg_rgb8(plane, r, g, b);
+
+			ncplane_putchar_yx(plane, 
+					parent.y + dy * j / steps,
+					parent.x + dx * j / steps,
+					getLightningChar(lightning.getNodeLightness(nodes[i])));
+		}
+
+		// Show lightning nodes
+		if(spec.showDebug)
+		{
+			ncplane_set_fg_rgb8(plane, 255, 255, 0);
+			ncplane_putchar_yx(plane, parent.y, parent.x, '@');
+			ncplane_putchar_yx(plane, nodes[i].y, nodes[i].x, '@');
+		}
+	}
 }
 
 void Simulation::renderRain()
@@ -127,6 +166,25 @@ void Simulation::initSim()
 {
 	rain.resize(width, height);
 	lightning.resize(width, height);
+}
+
+char Simulation::getLightningChar(float lightness)
+{
+	std::string charset = "@#%*+=:.";
+	
+	size_t n = charset.size();
+	size_t index = std::min(n-1, (size_t)std::max(0.0f, ((1.0f - lightness) * n)));
+	return charset[index];
+}
+
+std::tuple<int,int,int> Simulation::getLightningColor(float lightness)
+{
+	int r = 245, g = 245, b = 255;
+	float minTint = .6f, maxTint = 1;
+
+	float tint = std::lerp(minTint, maxTint, lightness);
+
+	return {r*tint, g*tint, b*tint};
 }
 
 char Simulation::getDropChar(const Raindrop &drop)
