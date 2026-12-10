@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 
 cmake -B build -DCMAKE_BUILD_TYPE=Debug || exit 1
-make -j 8 -C build || exit 1
+cmake --build build --parallel || exit 1
