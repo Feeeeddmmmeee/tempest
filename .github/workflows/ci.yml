@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        BUILD_TYPE: [Debug, Release]
+
+    container:
+      image: archlinux:latest
+
+    steps:
+      - name: Install dependencies
+        run: pacman -Syu --noconfirm --needed base-devel git cmake notcurses
+
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}}
+
+      - name: Build
+        run: cmake --build build --parallel
+      
