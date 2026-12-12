@@ -28,6 +28,7 @@ class Lightning
 		float getNodeLightness(const LightningNode &node) const;
 		float getReachedDistance() const;
 		bool reachedNode(const LightningNode &node) const;
+		bool isRestrike() const;
 
 	private:
 		unsigned width, height;

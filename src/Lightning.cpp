@@ -2,7 +2,7 @@
 
 constexpr static float MIN_DURATION = .3f;
 constexpr static float MAX_DURATION = .55f;
-constexpr static float GROWTH_DURATION = .35f;
+constexpr static float GROWTH_DURATION = .5f;
 constexpr static float MAX_DEPTH = 4;
 
 Lightning::Lightning()
@@ -40,8 +40,8 @@ void Lightning::strike()
 	reset();
 
 	restrikes = 1;
-	// if(rng.integer(1, 100) <= 30)
-	// 	restrikes = rng.integer(2, 4);
+	if(rng.integer(1, 100) <= 30)
+		restrikes = rng.integer(2, 3);
 
 	duration = timeLeft = rng.real(MIN_DURATION, MAX_DURATION);
 
@@ -67,6 +67,8 @@ void Lightning::genLightning(size_t n)
 void Lightning::genBranch(size_t n, int depth, float slope, float branchLen)
 {
 	if(depth > MAX_DEPTH) return;
+
+	float startDist = nodes[n].distFromRoot;
 	while(1)
 	{
 		const auto &parent = nodes[n];
@@ -79,10 +81,11 @@ void Lightning::genBranch(size_t n, int depth, float slope, float branchLen)
 		auto next = addNode(x, y, n, depth);
 
 		if(x < 0 || x >= width - 1 || y < 0 || y >= height - 1
-			|| nodes[next].distFromRoot > branchLen)
+			|| nodes[next].distFromRoot - startDist > branchLen)
 			break;
 
 		// Start a new branch if we're far enough from the bottom
+		// Chance gets lower with each recursion level
 		if(y <= (height) * .9f && rng.real(0, 1) < (MAX_DEPTH - depth) * 0.1f)
 		{
 			float newSlope = slope > 0 ? -1 : 1;
@@ -150,7 +153,7 @@ float Lightning::getNodeLightness(const LightningNode &node) const
 	float branchMult = 1.0f;
 	if(node.depth)
 	{
-		if(numStrike) branchMult = 0.0f;
+		if(numStrike) branchMult = 0.05f;
 		else branchMult = pow((MAX_DEPTH+1 - node.depth) / (MAX_DEPTH+1), 2);
 	}
 
@@ -196,4 +199,9 @@ float Lightning::getLightness() const
 
 	return std::clamp(timeLeft / (duration * (1.0f-GROWTH_DURATION)),
 			0.0f, 1.0f);
+}
+
+bool Lightning::isRestrike() const
+{
+	return numStrike > 0;
 }

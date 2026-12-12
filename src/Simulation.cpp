@@ -88,6 +88,9 @@ void Simulation::renderLightning()
 	{
 		const auto &node = nodes[i];
 
+		if(lightning.isRestrike() && node.depth
+				&& lightning.getNodeLightness(node) < 0.05f) continue;
+
 		const auto &parent = nodes[node.parent];
 
 		float dx = node.x - parent.x;
