@@ -1,7 +1,11 @@
 #include "Lightning.h"
+#include <endian.h>
+#include <netinet/in.h>
+#include <unistd.h>
 
-const static float MIN_DURATION = .2f;
-const static float MAX_DURATION = .4f;
+constexpr static float MIN_DURATION = .2f;
+constexpr static float MAX_DURATION = .4f;
+constexpr static float GROWTH_DURATION = .5f;
 
 Lightning::Lightning()
 {}
@@ -101,7 +105,7 @@ float Lightning::getNodeLightness(const LightningNode &node) const
 	if(duration <= 0.0f) return 0;
 	float maxLen = 300;
 
-	float time = timeLeft / duration;
+	float time = getLightness();
 	float dist = std::clamp(1.0f - node.distFromRoot / maxLen, 0.0f, 1.0f);
 
 	return time * dist;
@@ -113,16 +117,36 @@ void Lightning::reset()
 	maxDist = 0;
 	timeLeft = 0;
 	numStrike = 0;
+	duration = 0;
 }
 
-bool Lightning::reachedNode(const LightningNode &node) const
+float Lightning::getReachedDistance() const
 {
-	// restrikes appear with no delay
-	if(numStrike) return true;
+	return maxDist * getGrowthProgress();
+}
 
-	float timePassed = std::min(1.0f, 2 * (duration - timeLeft) / duration);
-	float dist = node.distFromRoot / maxDist;
+bool Lightning::reachedNode(const LightningNode &node)
+{
+	return node.distFromRoot <= getReachedDistance();
+}
 
-	if(timePassed >= dist) return true;
-	return false;
+float Lightning::getGrowthProgress() const
+{
+	if(nodes.empty() || duration <= 0.0f) return 0;
+	if(numStrike || GROWTH_DURATION <= 0.0f) return 1;
+
+	float growthDuration = GROWTH_DURATION * duration;
+
+	return std::clamp((duration - timeLeft) / growthDuration, 0.0f , 1.0f);
+}
+
+float Lightning::getLightness() const
+{
+	if(nodes.empty() || duration <= 0.0f) return 0;
+
+	if(numStrike)
+		return timeLeft / duration;
+
+	return std::clamp(timeLeft / (duration * (1.0f-GROWTH_DURATION)),
+			0.0f, 1.0f);
 }
