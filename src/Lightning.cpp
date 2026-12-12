@@ -3,9 +3,9 @@
 #include <netinet/in.h>
 #include <unistd.h>
 
-constexpr static float MIN_DURATION = .2f;
-constexpr static float MAX_DURATION = .4f;
-constexpr static float GROWTH_DURATION = .5f;
+constexpr static float MIN_DURATION = .25f;
+constexpr static float MAX_DURATION = .5f;
+constexpr static float GROWTH_DURATION = .35f;
 
 Lightning::Lightning()
 {}

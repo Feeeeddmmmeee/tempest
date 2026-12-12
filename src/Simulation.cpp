@@ -87,7 +87,6 @@ void Simulation::renderLightning()
 	for(size_t i = 1; i < nodes.size(); ++i)
 	{
 		const auto &node = nodes[i];
-		if(!lightning.reachedNode(node)) continue;
 
 		const auto &parent = nodes[node.parent];
 
@@ -101,6 +100,8 @@ void Simulation::renderLightning()
 		for(int j = 0; j < steps; ++j)
 		{
 			float t = (float)j / (float)steps;
+			if(std::lerp(parent.distFromRoot, node.distFromRoot,t)
+					> lightning.getReachedDistance()) break;
 
 			int x = parent.x + dx * t;
 			int y = parent.y + dy * t;
@@ -135,13 +136,14 @@ void Simulation::renderRain()
 
 void Simulation::renderDebugOverlay(Timestep dt)
 {
+	int line = 0;
 	ncplane_set_fg_rgb8(plane, 200,200,200);
-	ncplane_printf_yx(plane, 0, 0, "FPS: %.1f", dt.fps());
-	ncplane_printf_yx(plane, 1, 0, "Speed: %d", spec.rain.speed);
-	ncplane_printf_yx(plane, 2, 0, "Speed range: %d", spec.rain.speedRange);
-	ncplane_printf_yx(plane, 3, 0, "Density: %d", spec.rain.density);
-	ncplane_printf_yx(plane, 4, 0, "Charset: %s", spec.dropChars.c_str());
-	ncplane_printf_yx(plane, 5, 0, "Drop count: %lu", rain.getDrops().size());
+	ncplane_printf_yx(plane, line++, 0, "FPS: %.1f", dt.fps());
+	ncplane_printf_yx(plane, line++, 0, "Speed: %d", spec.rain.speed);
+	ncplane_printf_yx(plane, line++, 0, "Speed range: %d", spec.rain.speedRange);
+	ncplane_printf_yx(plane, line++, 0, "Density: %d", spec.rain.density);
+	ncplane_printf_yx(plane, line++, 0, "Charset: %s", spec.dropChars.c_str());
+	ncplane_printf_yx(plane, line++, 0, "Drop count: %lu", rain.getDrops().size());
 	
 	// Show lightning nodes
 	for(const auto &node : lightning.getNodes())
