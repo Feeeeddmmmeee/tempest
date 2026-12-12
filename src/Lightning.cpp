@@ -54,6 +54,11 @@ const std::vector<LightningNode> &Lightning::getNodes() const
 
 void Lightning::genLightning(size_t n)
 {
+	genLightningv1(n);
+}
+
+void Lightning::genLightningv1(size_t n)
+{
 	if(nodes[n].y >= height || nodes[n].y < 0 || nodes[n].x < 0 || nodes[n].x >= width)
 		return;
 

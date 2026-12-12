@@ -38,7 +38,9 @@ class Lightning
 		std::vector<LightningNode> nodes;
 		size_t addNode(float x, float y, int parent);
 		float calcDist(size_t n1, size_t n2);
+
 		void genLightning(size_t n);
+		void genLightningv1(size_t n);
 
 		float getLightness() const;
 		float getGrowthProgress() const;

@@ -25,9 +25,9 @@ void Simulation::run()
 		frameClock.tick();
 		Timestep dt = dtClock.tick();
 
-		handleEvents();
 		rain.update(dt, getWindSpeed());
 		lightning.update(dt);
+		handleEvents();
 		render(dt);
 
 		// Cap the max amount of FPS
