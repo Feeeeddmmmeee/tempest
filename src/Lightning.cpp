@@ -98,33 +98,6 @@ void Lightning::genBranch(size_t n, int depth, float slope, float branchLen)
 	}
 }
 
-void Lightning::genLightningv1(size_t n)
-{
-	if(nodes[n].y >= height || nodes[n].y < 0 || nodes[n].x < 0 || nodes[n].x >= width)
-		return;
-
-	float splitChance = rng.real(0, 1);
-	if(splitChance <= .15f)
-	{
-		//left
-		genLightning(addNode(
-					nodes[n].x * rng.real(0.6, 0.9),
-					nodes[n].y + rng.integer(5, 10),
-					n));
-		//right
-		genLightning(addNode(
-					nodes[n].x * rng.real(1.1, 1.4),
-					nodes[n].y + rng.integer(5, 10),
-					n));
-		return;
-	}
-
-	genLightning(addNode(
-				nodes[n].x * rng.real(0.8, 1.2),
-				nodes[n].y + rng.integer(5, 15),
-				n));
-}
-
 size_t Lightning::addNode(float x, float y, int parent, int depth)
 {
 	nodes.push_back({.x=x, .y=y, .parent=parent, .depth = depth});
