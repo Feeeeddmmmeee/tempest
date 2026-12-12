@@ -158,6 +158,9 @@ void Simulation::renderDebugOverlay(Timestep dt)
 	// Show lightning nodes
 	for(const auto &node : lightning.getNodes())
 	{
+		if(node.x < 0 || node.x >= width - 1 
+				|| node.y < 0 || node.y >= height - 1) continue;
+
 		if(lightning.reachedNode(node))
 			ncplane_set_fg_rgb8(plane, 0, 0, 255);
 		else
