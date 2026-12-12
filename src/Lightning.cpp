@@ -103,10 +103,9 @@ float Lightning::calcDist(size_t n1, size_t n2)
 float Lightning::getNodeLightness(const LightningNode &node) const
 {
 	if(duration <= 0.0f) return 0;
-	float maxLen = 300;
 
 	float time = getLightness();
-	float dist = std::clamp(1.0f - node.distFromRoot / maxLen, 0.0f, 1.0f);
+	float dist = std::clamp(1.0f - 0.4f * node.distFromRoot / maxDist, 0.0f, 1.0f);
 
 	return time * dist;
 }
