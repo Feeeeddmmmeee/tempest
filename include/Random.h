@@ -26,6 +26,12 @@ class Random
 			return dist(rng);
 		}
 
+		double normal(double mean, double stddev)
+		{
+			std::normal_distribution<double> dist(mean, stddev);
+			return dist(rng);
+		}
+
 	private:
 		std::mt19937 rng;
 };
