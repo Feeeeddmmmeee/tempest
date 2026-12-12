@@ -1,8 +1,9 @@
 #include "Lightning.h"
 
-constexpr static float MIN_DURATION = .25f;
-constexpr static float MAX_DURATION = .5f;
+constexpr static float MIN_DURATION = .3f;
+constexpr static float MAX_DURATION = .55f;
 constexpr static float GROWTH_DURATION = .35f;
+constexpr static float MAX_DEPTH = 4;
 
 Lightning::Lightning()
 {}
@@ -21,10 +22,11 @@ void Lightning::update(Timestep dt)
 
 	if(timeLeft <= 0)
 	{
-		if(rng.integer(1, 100) <= 20)
+		if(restrikes)
 		{
 			++numStrike;
-			duration = timeLeft = rng.real(MIN_DURATION, MAX_DURATION);
+			--restrikes;
+			duration = timeLeft = rng.real(MIN_DURATION/2, MAX_DURATION/2);
 		}
 		else
 		{
@@ -36,6 +38,11 @@ void Lightning::update(Timestep dt)
 void Lightning::strike()
 {
 	reset();
+
+	restrikes = 1;
+	// if(rng.integer(1, 100) <= 30)
+	// 	restrikes = rng.integer(2, 4);
+
 	duration = timeLeft = rng.real(MIN_DURATION, MAX_DURATION);
 
 	int start = std::clamp(
@@ -54,7 +61,38 @@ const std::vector<LightningNode> &Lightning::getNodes() const
 
 void Lightning::genLightning(size_t n)
 {
-	genLightningv1(n);
+	genBranch(n, 0, rng.real(-.8f, .8f));
+}
+
+void Lightning::genBranch(size_t n, int depth, float slope, float branchLen)
+{
+	if(depth > MAX_DEPTH) return;
+	while(1)
+	{
+		const auto &parent = nodes[n];
+		slope = .6f * slope + rng.normal(0, 0.5);
+
+		float dy = rng.real(3.0f, 8.0f);
+		float x = parent.x + slope * dy;
+		float y = parent.y + dy;
+
+		auto next = addNode(x, y, n, depth);
+
+		if(x < 0 || x >= width - 1 || y < 0 || y >= height - 1
+			|| nodes[next].distFromRoot > branchLen)
+			break;
+
+		// Start a new branch if we're far enough from the bottom
+		if(y <= (height) * .9f && rng.real(0, 1) < (MAX_DEPTH - depth) * 0.1f)
+		{
+			float newSlope = slope > 0 ? -1 : 1;
+			newSlope *= rng.real(2.2f, 3.2f);
+			genBranch(n, depth+1, newSlope,
+					(height - y) * rng.real(.5f, .8f));
+		}
+
+		n = next;
+	}
 }
 
 void Lightning::genLightningv1(size_t n)
@@ -84,9 +122,9 @@ void Lightning::genLightningv1(size_t n)
 				n));
 }
 
-size_t Lightning::addNode(float x, float y, int parent)
+size_t Lightning::addNode(float x, float y, int parent, int depth)
 {
-	nodes.push_back({.x=x, .y=y, .parent=parent});
+	nodes.push_back({.x=x, .y=y, .parent=parent, .depth = depth});
 	float dist = nodes[nodes.size() - 1].distFromRoot = parent == -1 
 		? 0 
 		: nodes[parent].distFromRoot + calcDist(parent, nodes.size() - 1);
@@ -108,8 +146,15 @@ float Lightning::getNodeLightness(const LightningNode &node) const
 
 	float time = getLightness();
 	float dist = std::clamp(1.0f - 0.4f * node.distFromRoot / maxDist, 0.0f, 1.0f);
+	
+	float branchMult = 1.0f;
+	if(node.depth)
+	{
+		if(numStrike) branchMult = 0.0f;
+		else branchMult = pow((MAX_DEPTH+1 - node.depth) / (MAX_DEPTH+1), 2);
+	}
 
-	return time * dist;
+	return time * dist * branchMult;
 }
 
 void Lightning::reset()
@@ -119,6 +164,7 @@ void Lightning::reset()
 	timeLeft = 0;
 	numStrike = 0;
 	duration = 0;
+	restrikes = 0;
 }
 
 float Lightning::getReachedDistance() const
