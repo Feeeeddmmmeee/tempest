@@ -12,7 +12,7 @@ struct SimSpec
 	RainSpec rain;
 	bool showDebug = 0;
 	std::string dropChars = "|:.";
-	int targetFrameTime;
+	int targetFrameTime = 15;
 };
 
 class Simulation

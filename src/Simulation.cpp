@@ -103,7 +103,7 @@ void Simulation::renderLightning()
 			int x = parent.x + dx * t;
 			int y = parent.y + dy * t;
 
-			if(x < 0 || y < 0 || x >= width || y >= height) continue;
+			if(x < 0 || y < 0 || x >= (int)width || y >= (int)height) continue;
 
 			auto [r,g,b] = getLightningColor(std::lerp(lp, lc, t));
 			ncplane_set_fg_rgb8(plane, r, g, b);
@@ -171,7 +171,7 @@ void Simulation::initSim()
 
 char Simulation::getLightningChar(float lightness)
 {
-	std::string charset = "@#%*+=:.";
+	std::string_view charset = "@#%*+=:.";
 	
 	size_t n = charset.size();
 	size_t index = std::min(n-1, (size_t)std::max(0.0f, ((1.0f - lightness) * n)));

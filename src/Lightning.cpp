@@ -33,7 +33,11 @@ void Lightning::strike()
 	nodes.clear();
 	duration = timeLeft = rng.real(0.1, 0.35);
 
-	int start = rng.binomial(0, width-1);
+	int start = std::clamp(
+			(float)rng.normal((width-1)/2.0f, width * 0.1f),
+			0.0f,
+			(float)(width - 1));
+
 	size_t root = addNode(start, 0, -1);
 	genLightning(root);
 }
