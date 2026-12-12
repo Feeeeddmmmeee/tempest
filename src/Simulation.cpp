@@ -83,9 +83,13 @@ void Simulation::renderLightning()
 	const auto &nodes = lightning.getNodes();
 	if(nodes.empty()) return;
 
+	float reached = lightning.getReachedDistance();
 	for(size_t i = 1; i < nodes.size(); ++i)
 	{
 		const auto &node = nodes[i];
+
+		if(lightning.isRestrike() && node.depth
+				&& lightning.getNodeLightness(node) < 0.05f) continue;
 
 		const auto &parent = nodes[node.parent];
 
@@ -99,19 +103,21 @@ void Simulation::renderLightning()
 		for(int j = 0; j < steps; ++j)
 		{
 			float t = (float)j / (float)steps;
+			float lightness = std::lerp(lp, lc, t);
+			if(lightness < 0.05f) break;
 			if(std::lerp(parent.distFromRoot, node.distFromRoot,t)
-					> lightning.getReachedDistance()) break;
+					> reached) break;
 
 			int x = parent.x + dx * t;
 			int y = parent.y + dy * t;
 
 			if(x < 0 || y < 0 || x >= (int)width || y >= (int)height) continue;
 
-			auto [r,g,b] = getLightningColor(std::lerp(lp, lc, t));
+			auto [r,g,b] = getLightningColor(lightness);
 			ncplane_set_fg_rgb8(plane, r, g, b);
 
 			ncplane_putchar_yx(plane, y, x,
-					getLightningChar(std::lerp(lp,lc,t)));
+					getLightningChar(lightness));
 		}
 		
 	}
@@ -143,6 +149,7 @@ void Simulation::renderDebugOverlay(Timestep dt)
 	ncplane_printf_yx(plane, line++, 0, "Density: %d", spec.rain.density);
 	ncplane_printf_yx(plane, line++, 0, "Charset: %s", spec.dropChars.c_str());
 	ncplane_printf_yx(plane, line++, 0, "Drop count: %lu", rain.getDrops().size());
+	ncplane_printf_yx(plane, line++, 0, "Lightning nodes: %lu", lightning.getNodes().size());
 	
 	// Show lightning nodes
 	for(const auto &node : lightning.getNodes())
