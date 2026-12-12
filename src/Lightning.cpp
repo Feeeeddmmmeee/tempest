@@ -1,7 +1,4 @@
 #include "Lightning.h"
-#include <endian.h>
-#include <netinet/in.h>
-#include <unistd.h>
 
 constexpr static float MIN_DURATION = .25f;
 constexpr static float MAX_DURATION = .5f;
@@ -124,7 +121,7 @@ float Lightning::getReachedDistance() const
 	return maxDist * getGrowthProgress();
 }
 
-bool Lightning::reachedNode(const LightningNode &node)
+bool Lightning::reachedNode(const LightningNode &node) const
 {
 	return node.distFromRoot <= getReachedDistance();
 }

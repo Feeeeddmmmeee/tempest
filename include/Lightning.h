@@ -24,7 +24,7 @@ class Lightning
 		const std::vector<LightningNode> &getNodes() const;
 		float getNodeLightness(const LightningNode &node) const;
 		float getReachedDistance() const;
-		bool reachedNode(const LightningNode &node);
+		bool reachedNode(const LightningNode &node) const;
 
 	private:
 		unsigned width, height;

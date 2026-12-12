@@ -2,7 +2,6 @@
 #include "Lightning.h"
 #include "Utils.h"
 
-#include <notcurses/notcurses.h>
 #include <thread>
 
 Simulation::Simulation(SimSpec s) : spec(s), rain(s.rain)
