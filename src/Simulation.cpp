@@ -83,6 +83,7 @@ void Simulation::renderLightning()
 	const auto &nodes = lightning.getNodes();
 	if(nodes.empty()) return;
 
+	float reached = lightning.getReachedDistance();
 	for(size_t i = 1; i < nodes.size(); ++i)
 	{
 		const auto &node = nodes[i];
@@ -100,7 +101,7 @@ void Simulation::renderLightning()
 		{
 			float t = (float)j / (float)steps;
 			if(std::lerp(parent.distFromRoot, node.distFromRoot,t)
-					> lightning.getReachedDistance()) break;
+					> reached) break;
 
 			int x = parent.x + dx * t;
 			int y = parent.y + dy * t;
