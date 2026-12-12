@@ -144,12 +144,16 @@ void Simulation::renderDebugOverlay(Timestep dt)
 	int line = 0;
 	ncplane_set_fg_rgb8(plane, 200,200,200);
 	ncplane_printf_yx(plane, line++, 0, "FPS: %.1f", dt.fps());
-	ncplane_printf_yx(plane, line++, 0, "Speed: %d", spec.rain.speed);
-	ncplane_printf_yx(plane, line++, 0, "Speed range: %d", spec.rain.speedRange);
-	ncplane_printf_yx(plane, line++, 0, "Density: %d", spec.rain.density);
-	ncplane_printf_yx(plane, line++, 0, "Charset: %s", spec.dropChars.c_str());
-	ncplane_printf_yx(plane, line++, 0, "Drop count: %lu", rain.getDrops().size());
-	ncplane_printf_yx(plane, line++, 0, "Lightning nodes: %lu", lightning.getNodes().size());
+	ncplane_printf_yx(plane, line++, 0, "Height: %d", height);
+	ncplane_printf_yx(plane, line++, 0, "Rain:");
+	ncplane_printf_yx(plane, line++, 0, "  Speed: %d", spec.rain.speed);
+	ncplane_printf_yx(plane, line++, 0, "  Speed range: %d", spec.rain.speedRange);
+	ncplane_printf_yx(plane, line++, 0, "  Density: %d", spec.rain.density);
+	ncplane_printf_yx(plane, line++, 0, "  Charset: %s", spec.dropChars.c_str());
+	ncplane_printf_yx(plane, line++, 0, "  Drop count: %lu", rain.getDrops().size());
+	ncplane_printf_yx(plane, line++, 0, "Lightning:");
+	ncplane_printf_yx(plane, line++, 0, "  Lightning nodes: %lu", lightning.getNodes().size());
+	ncplane_printf_yx(plane, line++, 0, "  Next strike: %.2fs", lightning.getNextStrike());
 	
 	// Show lightning nodes
 	for(const auto &node : lightning.getNodes())

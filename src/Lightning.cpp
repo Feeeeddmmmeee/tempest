@@ -1,4 +1,6 @@
 #include "Lightning.h"
+#include <cmath>
+#include <cstdio>
 
 constexpr static float MIN_DURATION = .3f;
 constexpr static float MAX_DURATION = .55f;
@@ -6,7 +8,14 @@ constexpr static float GROWTH_DURATION = .5f;
 constexpr static float MAX_DEPTH = 4;
 
 Lightning::Lightning()
-{}
+{
+	scheduleStrike();
+}
+
+float Lightning::getNextStrike() const
+{
+	return nextStrike;
+}
 
 void Lightning::resize(unsigned w, unsigned h)
 {
@@ -15,11 +24,26 @@ void Lightning::resize(unsigned w, unsigned h)
 	reset();
 }
 
+void Lightning::scheduleStrike()
+{
+	float delay = 60.0f / frequency;
+	nextStrike = delay * rng.real(0.5f, 1.5f);
+}
+
 void Lightning::update(Timestep dt)
 {
-	if(timeLeft <= 0 || nodes.empty()) return;
-	timeLeft -= dt.seconds();
+	// Strike scheduling
+	nextStrike -= dt.seconds();
+	if(nodes.empty())
+	{
+		if(nextStrike <= 0)
+		{
+			strike();
+		}
+	}
 
+	// Strike decay
+	timeLeft -= dt.seconds();
 	if(timeLeft <= 0)
 	{
 		if(restrikes)
@@ -52,6 +76,8 @@ void Lightning::strike()
 
 	size_t root = addNode(start, 0, -1);
 	genLightning(root);
+
+	scheduleStrike();
 }
 
 const std::vector<LightningNode> &Lightning::getNodes() const
@@ -85,8 +111,11 @@ void Lightning::genBranch(size_t n, int depth, float slope, float branchLen)
 			break;
 
 		// Start a new branch if we're far enough from the bottom
-		// Chance gets lower with each recursion level
-		if(y <= (height) * .9f && rng.real(0, 1) < (MAX_DEPTH - depth) * 0.1f)
+		// Chance gets lower with each recursion level and terminal height increase
+		// Function was picked based on my personal idea of the desired 
+		// lightning behavior :)
+		if(y <= (height) * .9f && rng.real(0, 1) < (MAX_DEPTH - depth) * 0.1f
+				* 5/pow(std::log10(height),3))
 		{
 			float newSlope = slope > 0 ? -1 : 1;
 			newSlope *= rng.real(2.2f, 3.2f);

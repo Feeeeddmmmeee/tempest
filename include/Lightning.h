@@ -25,6 +25,7 @@ class Lightning
 		void strike();
 
 		const std::vector<LightningNode> &getNodes() const;
+		float getNextStrike() const;
 		float getNodeLightness(const LightningNode &node) const;
 		float getReachedDistance() const;
 		bool reachedNode(const LightningNode &node) const;
@@ -38,20 +39,21 @@ class Lightning
 		float duration = 0;
 		float maxDist = 0;
 
+		float frequency = 15;
+		float nextStrike = 0;
+
 		unsigned numStrike = 0;
 		unsigned restrikes = 0;
 
 		std::vector<LightningNode> nodes;
+
 		size_t addNode(float x, float y, int parent, int depth = 0);
 		float calcDist(size_t n1, size_t n2);
 
-		// v2
 		void genLightning(size_t n);
 		void genBranch(size_t n, int depth, float slope,
 				float branchLen = std::numeric_limits<float>::infinity());
-
-		// v1
-		void genLightningv1(size_t n);
+		void scheduleStrike();
 
 		float getLightness() const;
 		float getGrowthProgress() const;
