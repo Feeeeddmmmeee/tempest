@@ -40,7 +40,7 @@ void Lightning::strike()
 	reset();
 
 	restrikes = 1;
-	if(rng.integer(1, 100) <= 30)
+	if(rng.real(0, 1) <= .3f)
 		restrikes = rng.integer(2, 3);
 
 	duration = timeLeft = rng.real(MIN_DURATION, MAX_DURATION);
@@ -103,8 +103,8 @@ void Lightning::genLightningv1(size_t n)
 	if(nodes[n].y >= height || nodes[n].y < 0 || nodes[n].x < 0 || nodes[n].x >= width)
 		return;
 
-	int splitChance = rng.integer(1, 100);
-	if(splitChance <= 15)
+	float splitChance = rng.real(0, 1);
+	if(splitChance <= .15f)
 	{
 		//left
 		genLightning(addNode(
