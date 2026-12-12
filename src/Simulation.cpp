@@ -74,7 +74,7 @@ void Simulation::render(Timestep dt)
 	renderLightning();
 
 	if(spec.showDebug)
-		renderDebugText(dt);
+		renderDebugOverlay(dt);
 
 	notcurses_render(nc);
 }
@@ -87,6 +87,8 @@ void Simulation::renderLightning()
 	for(size_t i = 1; i < nodes.size(); ++i)
 	{
 		const auto &node = nodes[i];
+		if(!lightning.reachedNode(node)) continue;
+
 		const auto &parent = nodes[node.parent];
 
 		float dx = node.x - parent.x;
@@ -111,14 +113,7 @@ void Simulation::renderLightning()
 			ncplane_putchar_yx(plane, y, x,
 					getLightningChar(std::lerp(lp,lc,t)));
 		}
-
-		// Show lightning nodes
-		if(spec.showDebug)
-		{
-			ncplane_set_fg_rgb8(plane, 255, 255, 0);
-			ncplane_putchar_yx(plane, parent.y, parent.x, '@');
-			ncplane_putchar_yx(plane, nodes[i].y, nodes[i].x, '@');
-		}
+		
 	}
 }
 
@@ -138,7 +133,7 @@ void Simulation::renderRain()
 	}
 }
 
-void Simulation::renderDebugText(Timestep dt)
+void Simulation::renderDebugOverlay(Timestep dt)
 {
 	ncplane_set_fg_rgb8(plane, 200,200,200);
 	ncplane_printf_yx(plane, 0, 0, "FPS: %.1f", dt.fps());
@@ -147,6 +142,17 @@ void Simulation::renderDebugText(Timestep dt)
 	ncplane_printf_yx(plane, 3, 0, "Density: %d", spec.rain.density);
 	ncplane_printf_yx(plane, 4, 0, "Charset: %s", spec.dropChars.c_str());
 	ncplane_printf_yx(plane, 5, 0, "Drop count: %lu", rain.getDrops().size());
+	
+	// Show lightning nodes
+	for(const auto &node : lightning.getNodes())
+	{
+		if(lightning.reachedNode(node))
+			ncplane_set_fg_rgb8(plane, 0, 0, 255);
+		else
+			ncplane_set_fg_rgb8(plane, 255, 0, 0);
+
+		ncplane_putchar_yx(plane, node.y, node.x, '@');
+	}
 }
 
 void Simulation::initNC()

@@ -1,5 +1,8 @@
 #include "Lightning.h"
 
+const static float MIN_DURATION = .2f;
+const static float MAX_DURATION = .4f;
+
 Lightning::Lightning()
 {}
 
@@ -7,8 +10,7 @@ void Lightning::resize(unsigned w, unsigned h)
 {
 	width = w;
 	height = h;
-	timeLeft = 0;
-	nodes.clear();
+	reset();
 }
 
 void Lightning::update(Timestep dt)
@@ -19,19 +21,21 @@ void Lightning::update(Timestep dt)
 	if(timeLeft <= 0)
 	{
 		if(rng.integer(1, 100) <= 20)
-			duration = timeLeft = rng.real(0.1, 0.35);
+		{
+			++numStrike;
+			duration = timeLeft = rng.real(MIN_DURATION, MAX_DURATION);
+		}
 		else
 		{
-			nodes.clear();
-			timeLeft = 0;
+			reset();
 		}
 	}
 }
 
 void Lightning::strike()
 {
-	nodes.clear();
-	duration = timeLeft = rng.real(0.1, 0.35);
+	reset();
+	duration = timeLeft = rng.real(MIN_DURATION, MAX_DURATION);
 
 	int start = std::clamp(
 			(float)rng.normal((width-1)/2.0f, width * 0.1f),
@@ -77,10 +81,12 @@ void Lightning::genLightning(size_t n)
 size_t Lightning::addNode(float x, float y, int parent)
 {
 	nodes.push_back({.x=x, .y=y, .parent=parent});
-	nodes[nodes.size() - 1].distFromRoot = parent == -1 
+	float dist = nodes[nodes.size() - 1].distFromRoot = parent == -1 
 		? 0 
 		: nodes[parent].distFromRoot + calcDist(parent, nodes.size() - 1);
 
+	if(dist > maxDist) maxDist = dist;
+	
 	return nodes.size() - 1;
 }
 
@@ -93,10 +99,30 @@ float Lightning::calcDist(size_t n1, size_t n2)
 float Lightning::getNodeLightness(const LightningNode &node) const
 {
 	if(duration <= 0.0f) return 0;
-	float maxDist = 300;
+	float maxLen = 300;
 
 	float time = timeLeft / duration;
-	float dist = std::clamp(1.0f - node.distFromRoot / maxDist, 0.0f, 1.0f);
+	float dist = std::clamp(1.0f - node.distFromRoot / maxLen, 0.0f, 1.0f);
 
 	return time * dist;
+}
+
+void Lightning::reset()
+{
+	nodes.clear();
+	maxDist = 0;
+	timeLeft = 0;
+	numStrike = 0;
+}
+
+bool Lightning::reachedNode(const LightningNode &node) const
+{
+	// restrikes appear with no delay
+	if(numStrike) return true;
+
+	float timePassed = std::min(1.0f, 2 * (duration - timeLeft) / duration);
+	float dist = node.distFromRoot / maxDist;
+
+	if(timePassed >= dist) return true;
+	return false;
 }

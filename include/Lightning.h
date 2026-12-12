@@ -23,15 +23,21 @@ class Lightning
 
 		const std::vector<LightningNode> &getNodes() const;
 		float getNodeLightness(const LightningNode &node) const;
+		bool reachedNode(const LightningNode &node) const;
 
 	private:
 		unsigned width, height;
+		Random rng;
+
 		float timeLeft = 0;
 		float duration = 0;
-		Random rng;
+		float maxDist = 0;
+		unsigned numStrike = 0;
 
 		std::vector<LightningNode> nodes;
 		size_t addNode(float x, float y, int parent);
 		float calcDist(size_t n1, size_t n2);
 		void genLightning(size_t n);
+
+		void reset();
 };

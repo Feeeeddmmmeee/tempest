@@ -47,7 +47,7 @@ class Simulation
 		void render(Timestep dt);
 		void renderRain();
 		void renderLightning();
-		void renderDebugText(Timestep dt);
+		void renderDebugOverlay(Timestep dt);
 
 		void initNC();
 		void initSim();
