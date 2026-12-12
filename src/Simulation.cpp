@@ -212,7 +212,7 @@ char Simulation::getDropChar(const Raindrop &drop)
 std::tuple<int,int,int> Simulation::getDropColor(const Raindrop &drop)
 {
 	int r = 230, g = 230, b = 255;
-	float minTint = .6f, maxTint = .9f;
+	float minTint = .6f, maxTint = 1;
 
 	float tint = std::lerp(minTint, maxTint, rain.normalizeSpeed(drop));
 
