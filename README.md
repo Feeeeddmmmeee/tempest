@@ -24,6 +24,10 @@ Then run one of the built in scripts to build the project and execute the binary
 ./release-build # or ./debug-build - both are valid build scripts (though release is preferred for standard use)
 ./build/tempest
 ```
+Optionally, install tempest systemwide:
+```sh
+sudo cmake --install build
+```
 
 ## 📦 Dependencies
 Note that the program versions are just the ones I happened to have on my machine at the time of writing and older ones will most likely work just fine.

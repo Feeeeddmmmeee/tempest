@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(tempest
-	VERSION 0.2.0
+	VERSION 0.3.0
 )
 
 find_package(Notcurses REQUIRED)
@@ -42,4 +42,10 @@ target_link_options(${PROJECT_NAME} PRIVATE
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
 	TEMPEST_VERSION="${PROJECT_VERSION}"
+)
+
+include(GNUInstallDirs)
+install(TARGETS ${PROJECT_NAME}
+	RUNTIME
+		DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
