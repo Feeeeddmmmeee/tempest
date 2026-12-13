@@ -24,10 +24,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: CMake
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}}
-
       - name: Build
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}}
         run: cmake --build build --parallel
 
       - name: Install
