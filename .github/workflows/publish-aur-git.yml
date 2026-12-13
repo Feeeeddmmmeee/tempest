@@ -1,0 +1,89 @@
+name: Publish tempest-git to AUR
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packaging/aur/tempest-git/PKGBUILD'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-aur-git
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: aur
+    container:
+      image: archlinux:base-devel
+    defaults:
+      run:
+        shell: bash
+    env:
+      GIT_SSH_COMMAND: "ssh -i $HOME/.ssh/aur -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes"
+
+    steps:
+      - name: Install dependencies
+        run: pacman -Syu --noconfirm --needed git cmake notcurses openssh
+
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build package
+        run: |
+          useradd -m builder
+          mkdir -p /home/builder/build
+          cp packaging/aur/tempest-git/PKGBUILD /home/builder/build
+          chown -R builder:builder /home/builder/build/
+
+          runuser -u builder -- bash -euo pipefail -c '
+            cd /home/builder/build
+            makepkg
+            makepkg --printsrcinfo > .SRCINFO
+          '
+
+      - name: Setup SSH
+        env:
+          AUR_SSH_PRIVATE_KEY: ${{secrets.AUR_SSH_PRIVATE_KEY}}
+          AUR_SSH_KNOWN_HOSTS: ${{vars.AUR_SSH_KNOWN_HOSTS}}
+        run: |
+          umask 077
+
+          mkdir -p ~/.ssh
+          printf "%s\n" "$AUR_SSH_PRIVATE_KEY" > ~/.ssh/aur
+          printf "%s\n" "$AUR_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          chmod 700 ~/.ssh
+          chmod 600 ~/.ssh/aur ~/.ssh/known_hosts
+
+      - name: Clone AUR repository
+        run: |
+          git clone ssh://aur@aur.archlinux.org/tempest-git.git aur_repo
+
+      - name: Publish to AUR
+        working-directory: aur_repo
+        env:
+          AUR_EMAIL: ${{secrets.AUR_EMAIL}}
+          AUR_USERNAME: ${{vars.AUR_USERNAME}}
+        run: |
+          if [[ -f PKGBUILD && -f .SRCINFO ]] && diff -q \
+          <(sed '/^pkgver=/d' PKGBUILD) \
+          <(sed '/^pkgver=/d' /home/builder/build/PKGBUILD); then
+            echo "No packaging changes"
+            exit 0
+          fi
+
+          cp /home/builder/build/PKGBUILD .
+          cp /home/builder/build/.SRCINFO .
+
+          git config user.name "$AUR_USERNAME"
+          git config user.email "$AUR_EMAIL"
+
+          git add PKGBUILD .SRCINFO
+          git commit -m "Update tempest-git packaging"
+          git push origin HEAD:master
