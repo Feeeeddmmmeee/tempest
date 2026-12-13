@@ -4,6 +4,11 @@ project(tempest
 	VERSION 0.3.0
 )
 
+if(NOT DEFINED TEMPEST_VERSION)
+	set(TEMPEST_VERSION "${PROJECT_VERSION}")
+endif()
+message("TEMPEST_VERSION=${TEMPEST_VERSION}")
+
 find_package(Notcurses REQUIRED)
 
 if ( NOT CMAKE_BUILD_TYPE )
@@ -41,7 +46,7 @@ target_link_options(${PROJECT_NAME} PRIVATE
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
-	TEMPEST_VERSION="${PROJECT_VERSION}"
+	TEMPEST_VERSION="${TEMPEST_VERSION}"
 )
 
 include(GNUInstallDirs)
