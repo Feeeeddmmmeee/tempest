@@ -4,7 +4,8 @@
 
 #include <thread>
 
-Simulation::Simulation(SimSpec s) : spec(s), rain(s.rain)
+Simulation::Simulation(SimSpec s) 
+	: spec(s), rain(s.rain), lightning(s.lightning)
 {}
 
 Simulation::~Simulation()
@@ -53,9 +54,10 @@ void Simulation::handleEvents()
 	{
 		if(input.id == 'q' || input.id == NCKEY_ESC)
 			running = 0;
-		else if(input.id == 'd' && input.evtype == NCTYPE_PRESS)
+		// NCTYPE_PRESS doesnt seem to be selected when running in tty
+		else if(input.id == 'd' && (input.evtype == NCTYPE_PRESS || input.evtype == NCTYPE_UNKNOWN))
 			spec.showDebug = !spec.showDebug;
-		else if(input.id == 'l' && input.evtype == NCTYPE_PRESS)
+		else if(input.id == 'l' && (input.evtype == NCTYPE_PRESS || input.evtype == NCTYPE_UNKNOWN))
 			lightning.strike();
 	}
 }

@@ -10,6 +10,8 @@
 struct SimSpec
 {
 	RainSpec rain;
+	LightningSpec lightning;
+
 	bool showDebug = 0;
 	std::string dropChars = "|:.";
 	int targetFrameTime = 15;

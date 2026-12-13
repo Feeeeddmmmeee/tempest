@@ -6,6 +6,11 @@
 #include "Random.h"
 #include "Time.h"
 
+struct LightningSpec
+{
+	float frequency = 20;
+};
+
 struct LightningNode
 {
 	float x, y;
@@ -18,7 +23,7 @@ struct LightningNode
 class Lightning
 {
 	public:
-		Lightning();
+		Lightning(LightningSpec s);
 
 		void resize(unsigned w, unsigned h);
 		void update(Timestep dt);
@@ -30,6 +35,7 @@ class Lightning
 		float getReachedDistance() const;
 		bool reachedNode(const LightningNode &node) const;
 		bool isRestrike() const;
+		float getLightness() const;
 
 	private:
 		unsigned width, height;
@@ -39,7 +45,7 @@ class Lightning
 		float duration = 0;
 		float maxDist = 0;
 
-		float frequency = 15;
+		LightningSpec spec;
 		float nextStrike = 0;
 
 		unsigned numStrike = 0;
@@ -55,7 +61,6 @@ class Lightning
 				float branchLen = std::numeric_limits<float>::infinity());
 		void scheduleStrike();
 
-		float getLightness() const;
 		float getGrowthProgress() const;
 
 		void reset();

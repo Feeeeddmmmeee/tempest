@@ -1,13 +1,11 @@
 #include "Lightning.h"
-#include <cmath>
-#include <cstdio>
 
 constexpr static float MIN_DURATION = .3f;
 constexpr static float MAX_DURATION = .55f;
 constexpr static float GROWTH_DURATION = .5f;
 constexpr static float MAX_DEPTH = 4;
 
-Lightning::Lightning()
+Lightning::Lightning(LightningSpec s) : spec(s)
 {
 	scheduleStrike();
 }
@@ -26,7 +24,8 @@ void Lightning::resize(unsigned w, unsigned h)
 
 void Lightning::scheduleStrike()
 {
-	float delay = 60.0f / frequency;
+	float delay = spec.frequency ? 60.0f / spec.frequency 
+		: std::numeric_limits<float>::infinity();
 	nextStrike = delay * rng.real(0.5f, 1.5f);
 }
 
