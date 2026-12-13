@@ -2,3 +2,4 @@ build
 .cache
 notes.txt
 tempest
+pkgbuild-test
