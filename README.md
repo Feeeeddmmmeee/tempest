@@ -13,8 +13,16 @@ Tempest is a command line application that generates cozy rain simulations with 
 
 ![](.github/assets/tempest.webp)
 
-## 🚀 Installation / Building from source
-As of now to install and use the program you have to build it yourself. Start off by cloning the repository to your local machine and making sure you have all the [required dependencies](#-Dependencies):
+## 🚀 Installation
+### Arch Linux
+A git package for tempest referencing this repository is available in the AUR as `tempest-git`.
+```sh
+yay -S tempest-git
+tempest -h
+```
+
+### Other Systems
+As of now to install and use the program on systems/distros other than Arch you have to build it yourself. Start off by cloning the repository to your local machine and making sure you have all the [required dependencies](#-Dependencies):
 ```sh
 git clone https://github.com/Feeeeddmmmeee/tempest
 cd tempest
@@ -22,11 +30,12 @@ cd tempest
 Then run one of the built in scripts to build the project and execute the binary:
 ```sh
 ./release-build # or ./debug-build - both are valid build scripts (though release is preferred for standard use)
-./build/tempest
+./build/tempest -h
 ```
 Optionally, install tempest systemwide:
 ```sh
 sudo cmake --install build
+tempest -h
 ```
 
 ## 📦 Dependencies
