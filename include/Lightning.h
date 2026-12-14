@@ -9,6 +9,7 @@
 struct LightningSpec
 {
 	float frequency = 20;
+	float duration = .3f;
 };
 
 struct LightningNode
@@ -44,6 +45,9 @@ class Lightning
 		float timeLeft = 0;
 		float duration = 0;
 		float maxDist = 0;
+
+		float minDuration;
+		float maxDuration;
 
 		LightningSpec spec;
 		float nextStrike = 0;

@@ -31,19 +31,21 @@ void usage(const char *prog)
 		<<"Usage:\n"
 		<<"  "<<prog<<" [options]\n\n"
 		<<"Options:\n"
-		<<"  -d, --density <value>          Controls the amount of raindrops\n"
-		<<"  -s, --speed <value>            Sets the average raindrop speed\n"
-		<<"  -r, --range <value>            Controls how much drops can deviate from the average speed\n"
-		<<"  -c, --chars <string>           Specifies the characters to be used for raindrops\n"
-		<<"  -r  --disable-rain             Equivalent to --density 0\n"
+		<<"  -d, --density <value>           Controls the amount of raindrops\n"
+		<<"  -s, --speed <value>             Sets the average raindrop speed\n"
+		<<"  -r, --range <value>             Controls how much drops can deviate from the average speed\n"
+		<<"  -c, --chars <string>            Specifies the characters to be used for raindrops\n"
+		<<"  -r  --disable-rain              Equivalent to --density 0\n"
 		<<"\n"
-		<<"  -f, --lightning-freq <value>   About how many strikes you can expect per minute (l to trigger manually)\n"
-		<<"  -l  --disable-lightning        Equivalent to --lightning-freq 0\n"
+		<<"  -f, --lightning-freq <value>    About how many strikes you can expect per minute (l to trigger manually)\n"
+		<<"  -l  --disable-lightning         Equivalent to --lightning-freq 0\n"
+		<<"  -L  --duration <value>          Sets the approximate lightning flash duration in seconds (Note that a strike\n"
+		<<"                                      consists of multiple flashes)\n"
 		<<"\n"
-		<<"  -F, --frame-delay <value>      Controls the target amount of ms between simulation steps/frames\n"
-		<<"  -D, --debug                    Render debug information (press d to toggle)\n"
-		<<"  -h, --help                     Display help information\n"
-		<<"  -v, --version                  Display version information\n"
+		<<"  -F, --frame-delay <value>       Controls the target amount of ms between simulation steps/frames\n"
+		<<"  -D, --debug                     Render debug information (press d to toggle)\n"
+		<<"  -h, --help                      Display help information\n"
+		<<"  -v, --version                   Display version information\n"
 		;
 }
 
@@ -128,6 +130,16 @@ int main(int argc, char *argv[])
 	{
 		spec.rain.density = 0;
 	}
+
+	raw = parser.getOr("0.3", "--duration", "-L");
+	float duration;
+	try { duration = std::stof(raw); }
+	catch(...)
+	{
+		std::cerr<<"Failed to parse value given to --duration: "<<raw<<", it must be a number!"<<std::endl;
+		return EXIT_FAILURE;
+	}
+	spec.lightning.duration = duration;
 
 	spec.dropChars = parser.getOr("|:.", "--chars", "-c");
 

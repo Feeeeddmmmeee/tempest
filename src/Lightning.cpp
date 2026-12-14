@@ -1,13 +1,13 @@
 #include "Lightning.h"
 
-constexpr static float MIN_DURATION = .3f;
-constexpr static float MAX_DURATION = .55f;
 constexpr static float GROWTH_DURATION = .5f;
 constexpr static float MAX_DEPTH = 4;
 
 Lightning::Lightning(LightningSpec s) : spec(s)
 {
 	scheduleStrike();
+	minDuration = s.duration;
+	maxDuration = minDuration + .25f;
 }
 
 float Lightning::getNextStrike() const
@@ -49,7 +49,7 @@ void Lightning::update(Timestep dt)
 		{
 			++numStrike;
 			--restrikes;
-			duration = timeLeft = rng.real(MIN_DURATION/2, MAX_DURATION/2);
+			duration = timeLeft = rng.real(minDuration/2, maxDuration/2);
 		}
 		else
 		{
@@ -66,7 +66,7 @@ void Lightning::strike()
 	if(rng.real(0, 1) <= .3f)
 		restrikes = rng.integer(2, 3);
 
-	duration = timeLeft = rng.real(MIN_DURATION, MAX_DURATION);
+	duration = timeLeft = rng.real(minDuration, maxDuration);
 
 	int start = std::clamp(
 			(float)rng.normal((width-1)/2.0f, width * 0.1f),
