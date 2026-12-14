@@ -7,7 +7,6 @@ project(tempest
 if(NOT DEFINED TEMPEST_VERSION)
 	set(TEMPEST_VERSION "${PROJECT_VERSION}")
 endif()
-message("TEMPEST_VERSION=${TEMPEST_VERSION}")
 
 find_package(Notcurses REQUIRED)
 
