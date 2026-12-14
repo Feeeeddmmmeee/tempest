@@ -31,7 +31,7 @@ void usage(const char *prog)
 		<<"Usage:\n"
 		<<"  "<<prog<<" [options]\n\n"
 		<<"Options:\n"
-		<<"  -d, --density <density>        Controls the amount of raindrops\n"
+		<<"  -d, --density <value>          Controls the amount of raindrops\n"
 		<<"  -s, --speed <value>            Sets the average raindrop speed\n"
 		<<"  -r, --range <value>            Controls how much drops can deviate from the average speed\n"
 		<<"  -c, --chars <string>           Specifies the characters to be used for raindrops\n"
@@ -40,8 +40,8 @@ void usage(const char *prog)
 		<<"  -f, --lightning-freq <value>   About how many strikes you can expect per minute (l to trigger manually)\n"
 		<<"  -l  --disable-lightning        Equivalent to --lightning-freq 0\n"
 		<<"\n"
+		<<"  -F, --frame-delay <value>      Controls the target amount of ms between simulation steps/frames\n"
 		<<"  -D, --debug                    Render debug information (press d to toggle)\n"
-		<<"  -F, --frame-delay <ms>         Controls the target amount of ms between simulation steps/frames\n"
 		<<"  -h, --help                     Display help information\n"
 		<<"  -v, --version                  Display version information\n"
 		;
