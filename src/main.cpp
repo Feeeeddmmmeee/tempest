@@ -31,13 +31,17 @@ void usage(const char *prog)
 		<<"Usage:\n"
 		<<"  "<<prog<<" [options]\n\n"
 		<<"Options:\n"
-		<<"  -t, --debug                    Render debug information (press d to toggle)\n"
-		<<"  -d, --drops <density>          Controls how strong the rain will be\n"
+		<<"  -d, --density <density>        Controls the amount of raindrops\n"
 		<<"  -s, --speed <value>            Sets the average raindrop speed\n"
 		<<"  -r, --range <value>            Controls how much drops can deviate from the average speed\n"
 		<<"  -c, --chars <string>           Specifies the characters to be used for raindrops\n"
-		<<"  -f, --frame-delay <ms>         Controls the target amount of ms between simulation steps/frames\n"
-		<<"  -l, --lightning-freq <value>   About how many strikes you can expect per minute (l to trigger manually)\n"
+		<<"  -r  --disable-rain             Equivalent to --density 0\n"
+		<<"\n"
+		<<"  -f, --lightning-freq <value>   About how many strikes you can expect per minute (l to trigger manually)\n"
+		<<"  -l  --disable-lightning        Equivalent to --lightning-freq 0\n"
+		<<"\n"
+		<<"  -D, --debug                    Render debug information (press d to toggle)\n"
+		<<"  -F, --frame-delay <ms>         Controls the target amount of ms between simulation steps/frames\n"
 		<<"  -h, --help                     Display help information\n"
 		<<"  -v, --version                  Display version information\n"
 		;
@@ -66,7 +70,7 @@ int main(int argc, char *argv[])
 		return EXIT_SUCCESS;
 	}
 
-	if(parser.has("--debug") || parser.has("-t"))
+	if(parser.has("--debug") || parser.has("-D"))
 	{
 		spec.showDebug = 1;
 	}
@@ -79,7 +83,7 @@ int main(int argc, char *argv[])
 		return EXIT_FAILURE;
 	}
 
-	raw = parser.getOr("100", "--drops", "-d");
+	raw = parser.getOr("100", "--density", "-d");
 	try { spec.rain.density = std::stoi(raw); }
 	catch (...) 
 	{
@@ -95,7 +99,7 @@ int main(int argc, char *argv[])
 		return EXIT_FAILURE;
 	}
 
-	raw = parser.getOr("15", "--frame-delay", "-f");
+	raw = parser.getOr("15", "--frame-delay", "-F");
 	int delay;
 	try { delay = std::stoi(raw); }
 	catch (...) 
@@ -105,7 +109,7 @@ int main(int argc, char *argv[])
 	}
 	spec.targetFrameTime = delay;
 
-	raw = parser.getOr("20", "--lightning-freq", "-l");
+	raw = parser.getOr("20", "--lightning-freq", "-f");
 	float freq;
 	try { freq = std::stof(raw); }
 	catch(...)
@@ -114,6 +118,16 @@ int main(int argc, char *argv[])
 		return EXIT_FAILURE;
 	}
 	spec.lightning.frequency = freq;
+
+	if(parser.has("--disable-lightning") || parser.has("-l"))
+	{
+		spec.lightning.frequency = 0;
+	}
+
+	if(parser.has("--disable-rain") || parser.has("-r"))
+	{
+		spec.rain.density = 0;
+	}
 
 	spec.dropChars = parser.getOr("|:.", "--chars", "-c");
 
