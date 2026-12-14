@@ -50,14 +50,18 @@ void Simulation::handleEvents()
 
 	// User input listening
 	ncinput input;
-	if(notcurses_get_nblock(nc, &input))
+	while(notcurses_get_nblock(nc, &input))
 	{
-		if(input.id == 'q' || input.id == NCKEY_ESC)
+		// NCTYPE_UNKNOWN is required for tty support
+		if(input.evtype == NCTYPE_RELEASE || input.evtype == NCTYPE_REPEAT) continue;
+
+		// Only 'C' seems to work for me when pressing ctrl idk anymore
+		bool ctrlCPressed = (input.id == 'C' || input.id == 'c') && ncinput_ctrl_p(&input);
+		if(input.id == 'q' || input.id == NCKEY_ESC || ctrlCPressed)
 			running = 0;
-		// NCTYPE_PRESS doesnt seem to be selected when running in tty
-		else if(input.id == 'd' && (input.evtype == NCTYPE_PRESS || input.evtype == NCTYPE_UNKNOWN))
+		else if(input.id == 'd')
 			spec.showDebug = !spec.showDebug;
-		else if(input.id == 'l' && (input.evtype == NCTYPE_PRESS || input.evtype == NCTYPE_UNKNOWN))
+		else if(input.id == 'l')
 			lightning.strike();
 	}
 }
@@ -183,6 +187,7 @@ void Simulation::initNC()
 		TEMPEST_ERR("notcurses_core_init");
 	}
 
+	notcurses_linesigs_disable(nc);
 	plane = notcurses_stddim_yx(nc, &height, &width);
 }
 
