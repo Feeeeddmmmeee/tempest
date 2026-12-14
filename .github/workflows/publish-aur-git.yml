@@ -1,4 +1,4 @@
-name: Publish tempest-git to AUR
+name: AUR (git)
 
 on:
   push:
