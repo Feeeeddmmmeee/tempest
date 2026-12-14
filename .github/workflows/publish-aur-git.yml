@@ -16,7 +16,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    environment: AUR
+    environment:
+      name: AUR
+      url: https://aur.archlinux.org/packages/tempest-git
     container:
       image: archlinux:base-devel
     defaults:
