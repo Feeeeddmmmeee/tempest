@@ -160,6 +160,7 @@ void Simulation::renderDebugOverlay(Timestep dt)
 	ncplane_printf_yx(plane, line++, 0, "Lightning:");
 	ncplane_printf_yx(plane, line++, 0, "  Lightning nodes: %lu", lightning.getNodes().size());
 	ncplane_printf_yx(plane, line++, 0, "  Next strike: %.2fs", lightning.getNextStrike());
+	ncplane_printf_yx(plane, line++, 0, "  Min Duration: %.2fs", spec.lightning.duration);
 	
 	// Show lightning nodes
 	for(const auto &node : lightning.getNodes())
