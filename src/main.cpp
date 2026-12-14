@@ -35,7 +35,7 @@ void usage(const char *prog)
 		<<"  -s, --speed <value>             Sets the average raindrop speed (default = 70)\n"
 		<<"  -r, --range <value>             Controls how much drops can deviate from the average speed (default = 30)\n"
 		<<"  -c, --chars <string>            Specifies the characters to be used for raindrops\n"
-		<<"  -r  --disable-rain              Equivalent to --density 0\n"
+		<<"  -R  --disable-rain              Equivalent to --density 0\n"
 		<<"\n"
 		<<"  -f, --lightning-freq <value>    About how many strikes you can expect per minute (l to trigger manually)\n"
 		<<"  -l  --disable-lightning         Equivalent to --lightning-freq 0\n"
@@ -126,7 +126,7 @@ int main(int argc, char *argv[])
 		spec.lightning.frequency = 0;
 	}
 
-	if(parser.has("--disable-rain") || parser.has("-r"))
+	if(parser.has("--disable-rain") || parser.has("-R"))
 	{
 		spec.rain.density = 0;
 	}
