@@ -40,7 +40,7 @@ void usage(const char *prog)
 		<<"  -f, --lightning-freq <value>    About how many strikes you can expect per minute (l to trigger manually)\n"
 		<<"  -l  --disable-lightning         Equivalent to --lightning-freq 0\n"
 		<<"  -L  --duration <value>          Sets the approximate lightning flash duration in seconds (Note that a strike\n"
-		<<"                                      consists of multiple flashes)\n"
+		<<"                                      is followed by one or more restrikes which take half the time)\n"
 		<<"\n"
 		<<"  -F, --frame-delay <value>       Controls the target amount of ms between simulation steps/frames\n"
 		<<"  -D, --debug                     Render debug information (press d to toggle)\n"
