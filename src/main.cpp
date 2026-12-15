@@ -31,21 +31,20 @@ void usage(const char *prog)
 		<<"Usage:\n"
 		<<"  "<<prog<<" [options]\n\n"
 		<<"Options:\n"
-		<<"  -d, --density <value>           Controls the amount of raindrops (default = 100)\n"
-		<<"  -s, --speed <value>             Sets the average raindrop speed (default = 70)\n"
-		<<"  -r, --range <value>             Controls how much drops can deviate from the average speed (default = 30)\n"
-		<<"  -c, --chars <string>            Specifies the characters to be used for raindrops\n"
-		<<"  -R  --disable-rain              Equivalent to --density 0\n"
+		<<"  -d, --density <value>      Set the amount of raindrops relative to terminal dimensions.\n"
+		<<"  -s, --speed <value>        Set the average raindrop speed.\n"
+		<<"  -r, --range <value>        Set how much a drop can deviate from its speed.\n"
+		<<"  -c, --chars <string>       Set the characters to be used for raindrops.\n"
+		<<"  -R  --disable-rain         Completely disable rain.\n"
 		<<"\n"
-		<<"  -f, --lightning-freq <value>    About how many strikes you can expect per minute (l to trigger manually)\n"
-		<<"  -l  --disable-lightning         Equivalent to --lightning-freq 0\n"
-		<<"  -L  --duration <value>          Sets the approximate lightning flash duration in seconds (Note that a strike\n"
-		<<"                                      is followed by one or more restrikes which take half the time)\n"
+		<<"  -f, --frequency <value>    Set the approximate amount of lightning strikes per minute.\n"
+		<<"  -l, --disable-lightning    Completely disable natural lightning strikes.\n"
+		<<"  -L, --duration <value>     Set the approximate lightning flash duration in seconds.\n"
 		<<"\n"
-		<<"  -F, --frame-delay <value>       Controls the target amount of ms between simulation steps/frames\n"
-		<<"  -D, --debug                     Render debug information (press d to toggle)\n"
-		<<"  -h, --help                      Display help information\n"
-		<<"  -v, --version                   Display version information\n"
+		<<"  -F, --frame-delay <value>  Set the target amount of milliseconds between each simulation frame.\n"
+		<<"  -D, --debug                Enable the debug overlay.\n"
+		<<"  -h, --help                 Display help information\n"
+		<<"  -v, --version              Display version information\n"
 		;
 }
 
@@ -111,7 +110,7 @@ int main(int argc, char *argv[])
 	}
 	spec.targetFrameTime = delay;
 
-	raw = parser.getOr("20", "--lightning-freq", "-f");
+	raw = parser.getOr("20", "--frequency", "-f");
 	float freq;
 	try { freq = std::stof(raw); }
 	catch(...)
