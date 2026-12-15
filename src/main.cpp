@@ -45,6 +45,8 @@ void usage(const char *prog)
 		<<"  -D, --debug                Enable the debug overlay.\n"
 		<<"  -h, --help                 Display help information\n"
 		<<"  -v, --version              Display version information\n"
+		<<"\n"
+		<<"For a more detailed breakdown check the man entry for tempest.\n"
 		;
 }
 
