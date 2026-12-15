@@ -1,0 +1,88 @@
+.TH TEMPEST 6 2026-12-15
+
+.SH NAME
+Tempest
+
+.SH SYNOPSIS
+.B tempest
+[\fB\-h\fR]
+[\fB\-D\fR]
+[\fB\-\-version\fR]
+[\fB\-\-speed\fR \fIspeed\fR]
+[\fIOPTIONS\fR]...
+
+.SH DESCRIPTION
+.B tempest
+is a command line tool for generating cozy thunderstorm/rain simulations right in your terminal.
+
+.SH OPTIONS
+
+.SS Rain settings
+
+.TP
+.BR \-d ", " \-\-density " " \fIdensity
+Set the amount of raindrops relative to terminal dimensions. Default: \fB100\fR.
+
+.TP
+.BR \-s ", " \-\-speed " " \fIspeed
+Set the average raindrop speed. Default: \fB70\fR.
+
+.TP
+.BR \-r ", " \-\-range " " \fIrange
+Set how much a drop can deviate from its \fBspeed\fR. Default: \fB30\fR.
+
+.TP
+.BR \-c ", " \-\-chars " " \fIcharacters
+Set the characters to be used for raindrops based on their speed (descending). Default: \fB|:.\fR.
+
+.TP
+.BR \-R ", " \-\-disable-rain
+Completely disable rain. Equivalent to \fB\-\-density 0\fR.
+
+.SS Lightning settings
+
+.TP
+.BR \-f ", " \-\-frequency " " \fIfrequency
+Set the approximate amount of lightning strikes per minute. Default: \fB20\fR.
+
+.TP
+.BR \-L ", " \-\-duration " " \fIduration
+Set the approximate lightning flash duration in seconds. Note that a strike is followed by one or more restrikes which additionally take half that time each. Default: \fB0.3\fR.
+
+.TP
+.BR \-l ", " \-\-disable-lightning
+Completely disable natural lightning strikes. Equivalent to \fB\-\-frequency 0\fR.
+
+.SS General simulation settings / Help
+
+.TP
+.BR \-F ", " \-\-frame-delay " " \fIdelay
+Set the target amount of milliseconds between each simulation frame. Default: \fB15\fR.
+
+.TP
+.BR \-D ", " \-\-debug
+Enable the debug overlay.
+
+.TP
+.BR \-h ", " \-\-help
+Display help information.
+
+.TP
+.BR \-v ", " \-\-version
+Display version information.
+
+.SH KEYBINDS
+.TP
+.BR q ", " Ctrl-C
+Quit the program.
+
+.TP
+.BR d
+Toggle debug overlay on/off.
+
+.TP
+.BR l
+Manually trigger a lightning strike.
+
+.SH AUTHOR
+Feeeeddmmmeee <disfigured.catacombs@proton.me>
