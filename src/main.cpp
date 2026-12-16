@@ -29,7 +29,7 @@ void usage(const char *prog)
 	std::cout
 		<<"A thunderstorm simulation in your terminal!\n\n"
 		<<"Usage:\n"
-		<<"  "<<prog<<" [options]\n\n"
+		<<"  "<<prog<<" [options]...\n\n"
 		<<"Options:\n"
 		<<"  -d, --density <value>      Set the amount of raindrops relative to terminal dimensions.\n"
 		<<"  -s, --speed <value>        Set the average raindrop speed.\n"
