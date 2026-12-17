@@ -10,6 +10,12 @@ struct LightningSpec
 {
 	float frequency = 20;
 	float duration = .3f;
+
+	void validate() const
+	{
+		if(frequency < 0) throw std::runtime_error("frequency must not be negative");
+		if(duration < 0) throw std::runtime_error("duration must not be negative");
+	}
 };
 
 struct LightningNode

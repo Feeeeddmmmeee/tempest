@@ -2,6 +2,7 @@
 
 #include "Random.h"
 #include "Time.h"
+#include <stdexcept>
 
 struct RainSpec
 {
@@ -17,6 +18,13 @@ struct RainSpec
 	float maxSpeed() const
 	{
 		return std::max(1, speed + speedRange);
+	}
+
+	void validate() const
+	{
+		if(speedRange < 0) throw std::runtime_error("speed range must not be negative");
+		if(speed < 1) throw std::runtime_error("speed must be greater than 0");
+		if(density < 0) throw std::runtime_error("density must not be negative");
 	}
 };
 

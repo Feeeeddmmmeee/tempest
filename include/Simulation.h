@@ -6,6 +6,7 @@
 #include "Rain.h"
 
 #include <notcurses/notcurses.h>
+#include <stdexcept>
 
 struct SimSpec
 {
@@ -15,6 +16,15 @@ struct SimSpec
 	bool showDebug = 0;
 	std::string dropChars = "|:.";
 	int targetFrameTime = 15;
+
+	void validate() const
+	{
+		rain.validate();
+		lightning.validate();
+
+		if(dropChars.empty()) throw std::runtime_error("raindrop characters cannot be empty");
+		if(targetFrameTime <= 0) throw std::runtime_error("frame delay must be positive");
+	}
 };
 
 class Simulation

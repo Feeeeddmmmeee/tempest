@@ -53,6 +53,7 @@ int main(int argc, char *argv[])
 		parser.addFlag('v', "version", "Display version information.", 2);
 
 		parser.parse(argc, argv);
+		spec.validate();
 	}
 	catch(const std::runtime_error &e)
 	{
