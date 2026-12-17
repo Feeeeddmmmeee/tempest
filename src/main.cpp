@@ -23,7 +23,7 @@
 #define TEMPEST_VERSION "unknown"
 #endif
 
-void version(std::string prog)
+void version(const std::string &prog)
 {
 	std::cout<<prog<<" "<<TEMPEST_VERSION<<std::endl;
 }
