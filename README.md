@@ -15,7 +15,7 @@ Tempest is a command line application that generates cozy rain simulations with 
 
 ## 🚀 Installation
 ### Arch Linux
-A git package for tempest referencing this repository is available in the AUR as `tempest-git`.
+A git package for tempest referencing this repository is available in the AUR as `tempest-git`. A tagged release `tempest` will become available once my adoption request for the name is approved.
 ```sh
 yay -S tempest-git
 tempest -h
