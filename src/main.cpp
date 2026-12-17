@@ -74,6 +74,7 @@ int main(int argc, char *argv[])
 
 	if(parser.has("disable-rain")) spec.rain.density = 0;
 	if(parser.has("disable-lightning")) spec.lightning.frequency = 0;
+	if(parser.has("debug")) spec.showDebug = 1;
 
 	Simulation sim(spec);
 	sim.run();
