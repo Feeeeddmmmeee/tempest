@@ -1,5 +1,5 @@
 build
 .cache
 notes.txt
-tempest
+/tempest
 pkgbuild-test
