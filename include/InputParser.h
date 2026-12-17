@@ -134,6 +134,7 @@ class InputParser
 			for(const auto &arg : args)
 				maxLabel = std::max(maxLabel, arg.getLabel().size());
 
+			helpMsg<<"Options:\n";
 			int group = 0;
 			for(const auto &arg : args)
 			{
