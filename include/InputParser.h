@@ -9,9 +9,9 @@
 class InputParser
 {
 	public:
-		InputParser(std::string desc, std::string help = "") :
-			programDescription(desc), 
-			helpFooter(help)
+		InputParser(std::string header = "", std::string footer = "") :
+			helpHeader(header), 
+			helpFooter(footer)
 			{}
 
 		std::string getProgramName() const
@@ -132,8 +132,8 @@ class InputParser
 		std::string help()
 		{
 			std::ostringstream helpMsg;
-			if(programDescription.length())
-				helpMsg << programDescription << "\n\n";
+			if(helpHeader.length())
+				helpMsg << helpHeader << "\n\n";
 
 			helpMsg << "Usage:\n  " << programName << " [options]...\n";
 			if(args.size()) helpMsg << '\n';
@@ -193,7 +193,7 @@ class InputParser
 		};
 
 		std::string programName;
-		std::string programDescription;
+		std::string helpHeader;
 		std::string helpFooter;
 
 		std::vector<Argument> args;
