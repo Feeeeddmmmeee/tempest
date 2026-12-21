@@ -29,6 +29,14 @@ class InputParser
 			for(int i = 1; i < argc; ++i)
 			{
 				std::string_view token = argv[i];
+				if(token == "--")
+				{
+					if(i+1 < argc)
+						throw std::runtime_error("unexpected positional argument: " + std::string(argv[i+1]));
+
+					break;
+				}
+
 				auto sep = token.find('=');
 				auto name = token.substr(0, sep);
 
