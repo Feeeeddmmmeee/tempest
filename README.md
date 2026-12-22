@@ -32,8 +32,8 @@ nix profile add github:Feeeeddmmmeee/tempest
 tempest
 ```
 
-### Other Systems
-As of now to install and use the program on systems/distros other than Arch you have to build it yourself. Start off by cloning the repository to your local machine and making sure you have all the [required dependencies](#-Dependencies):
+### Building from source
+If you don't want to or can't use Nix or the AUR you can always build tempest yourself. Start off by cloning the repository to your local machine and making sure you have all the [required dependencies](#-Dependencies):
 ```sh
 git clone https://github.com/Feeeeddmmmeee/tempest
 cd tempest
