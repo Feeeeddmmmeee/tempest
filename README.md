@@ -18,7 +18,18 @@ Tempest is a command line application that generates cozy rain simulations with 
 A git package for tempest referencing this repository is available in the AUR as `tempest-git`. A tagged release `tempest` will become available once my adoption request for the name is approved.
 ```sh
 yay -S tempest-git
-tempest -h
+tempest
+```
+
+### Nix Flake (Linux/Mac)
+A Nix flake is available for this repository allowing you to preview it without installing:
+```sh
+nix run github:Feeeeddmmmeee/tempest
+```
+Or to install it on your system:
+```sh
+nix profile add github:Feeeeddmmmeee/tempest
+tempest
 ```
 
 ### Other Systems
@@ -30,12 +41,12 @@ cd tempest
 Then run one of the built in scripts to build the project and execute the binary:
 ```sh
 ./release-build # or ./debug-build - both are valid build scripts (though release is preferred for standard use)
-./build/tempest -h
+./build/tempest
 ```
 Optionally, install tempest systemwide:
 ```sh
 sudo cmake --install build
-tempest -h
+tempest
 ```
 
 ## 📦 Dependencies
