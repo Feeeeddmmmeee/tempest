@@ -15,7 +15,7 @@ depends=(
 makedepends=('git' 'cmake')
 conflicts=('tempest-git' 'python-tempest')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/Feeeeddmmmeee/tempest/archive/v${pkgver}.tar.gz")
-sha256sums=('188a7dfb0f20705f04e51fc5278ce8473db039e89936ef37bd098d4ad4adafd1')
+sha256sums=('5a43e3e06c825b2c79bbaf9499d222872a4d0d909dccbd2c88d792277594c572')
 
 build() {
 	cmake -S "${pkgname}-${pkgver}" -B build \
