@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
 		owner = "Feeeeddmmmeee";
 		repo = "tempest";
 		rev = "v${finalAttrs.version}";
-		sha256 = "sha256-XFdabhHnQHcF78kRAzfKKy6kPtFVFAzvmzFiXUMLmAA=";
+		sha256 = "sha256-oNaY17UKjao7bXQ/RHjVChjZq56ZVwvfi6eh9jcEJko=";
 	};
 
 	nativeBuildInputs = [ cmake ];
