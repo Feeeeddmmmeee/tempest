@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Lightning.h"
-#include "Time.h"
+#include "Clock.h"
 #include "Random.h"
 #include "Rain.h"
 

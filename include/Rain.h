@@ -1,7 +1,8 @@
 #pragma once
 
 #include "Random.h"
-#include "Time.h"
+#include "Clock.h"
+
 #include <stdexcept>
 
 struct RainSpec

@@ -1,10 +1,10 @@
 #pragma once
 
+#include "Random.h"
+#include "Clock.h"
+
 #include <limits>
 #include <vector>
-
-#include "Random.h"
-#include "Time.h"
 
 struct LightningSpec
 {
